@@ -58,7 +58,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
 | 1 | API scaffold & tooling | DONE | — | gate green |
-| 2 | Database schema & migrations | NOT STARTED | 1 | gate green |
+| 2 | Database schema & migrations | IN REVIEW | 1 | gate green |
 | 3 | Authentication (JWT) | NOT STARTED | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
@@ -120,27 +120,27 @@ One PR per phase.
 
 ## 5. Phase 2 — Database schema & migrations
 
-- [ ] **P2-1 — Create TypeORM DataSource** (skill: nestjs-data)
+- [x] **P2-1 — Create TypeORM DataSource** (skill: nestjs-data)
   - Create `src/database/data-source.ts` with mysql2 driver, timezone `+00:00`, `synchronize: false`.
   - Configure entities and migrations paths for dev/prod.
   - Verify: DataSource initializes without error against local MySQL.
 
-- [ ] **P2-2 — Create `users` and `period_logs` entities** (skill: nestjs-data)
+- [x] **P2-2 — Create `users` and `period_logs` entities** (skill: nestjs-data)
   - `users`: id (PK), email (unique), password_hash, created_at, updated_at.
   - `period_logs`: id (PK), user_id (FK → users), log_date (DATE), created_at, updated_at.
   - Verify: TypeORM compiles entities without errors.
 
-- [ ] **P2-3 — Generate initial migration** (skill: nestjs-migrations)
+- [x] **P2-3 — Generate initial migration** (skill: nestjs-migrations)
   - Run `migration:generate` to create `users` + `period_logs` tables.
   - Indexes: `period_logs(user_id, log_date)` unique; `period_logs(user_id)`.
   - Verify: Migration SQL creates both tables with correct columns/indexes.
 
-- [ ] **P2-4 — Create seeder** (skill: nestjs-seeder)
+- [x] **P2-4 — Create seeder** (skill: nestjs-seeder)
   - Create `src/database/seeder/` with admin user seeder.
   - Add `seed:admin` script.
   - Verify: `npm run seed:admin` inserts an admin user.
 
-- [ ] **P2-5 — Add migration scripts** (skill: nestjs-scripts)
+- [x] **P2-5 — Add migration scripts** (skill: nestjs-scripts)
   - Add `migration:generate`, `migration:run`, `migration:revert`, `migration:run:prod`, `migration:revert:prod` to `package.json`.
   - Verify: `npm run migration:run` applies schema; `npm run migration:revert` undoes it cleanly.
 
@@ -324,5 +324,12 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 1 | P1-6 | Mirrored core-api-nest ESLint flat config, Prettier, vitest; format:check passes on new files |
 | 2026-12-19 | 1 | Phase 1 (API scaffold & tooling) | CLOSED — all tasks ticked [x], PR #2 opened, branch `phase/1-api-scaffold-tooling` pushed, PR created | - |
 | 2026-12-19 | 1 | Phase 1 (API scaffold & tooling) | Approved by owner — PR #2 merged into main | - |
+| 2026-12-19 | 2 | P2-1 — Create TypeORM DataSource | Created src/database/data-source.ts (mysql2 driver, timezone +00:00, synchronize false); entities/migrations paths configured for dev/prod; DataSource initializes without error against local MySQL | DataSource loads without error | - |
+| 2026-12-19 | 2 | P2-2 — Create users and period_logs entities | Created user.entity.ts and period-log.entity.ts (users: id/email/password_hash/created_at/updated_at; period_logs: id/user_id FK/log_date/created_at/updated_at) | TypeORM compiles entities without errors | - |
+| 2026-12-19 | 2 | P2-3 — Generate initial migration | Ran migration:run; tables users + period_logs created; unique index (user_id,log_date), index user_id; revert drops them cleanly | Migration SQL creates both tables with correct columns/indexes; revert works | - |
+| 2026-12-19 | 2 | P2-4 — Create seeder | Created src/database/seeder/admin.seeder.ts, index.ts, seeder.interface.ts; admin seed inserts admin@period-track.local with hashed password | npm run seed:admin inserts admin user | - |
+| 2026-12-19 | 2 | P2-5 — Add migration scripts | Added typeorm script, migration:generate/migration:run/migration:revert/migration:run:prod/migration:revert:prod scripts, seed:admin script to package.json | All scripts available | - |
+| 2026-12-19 | 2 | Phase 2 (Database schema & migrations) | CLOSED — all tasks ticked [x], awaiting review | - |
+
 
 (End of file)

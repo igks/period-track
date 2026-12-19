@@ -18,7 +18,14 @@
     "test:cov": "vitest run --coverage",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\""
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "typeorm": "node --loader ts-node/esm ./node_modules/typeorm/cli",
+    "migration:generate": "env-cmd -f .env.local npm run typeorm -- migration:generate -d src/database/data-source.ts",
+    "migration:run": "env-cmd -f .env.local npm run typeorm -- migration:run -d src/database/data-source.ts",
+    "migration:revert": "env-cmd -f .env.local npm run typeorm -- migration:revert -d src/database/data-source.ts",
+    "migration:run:prod": "node --env-file=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source",
+    "migration:revert:prod": "node --env-file=.env ./node_modules/typeorm/cli.js migration:revert -d dist/database/data-source",
+    "seed:admin": "env-cmd -f .env.local node --loader ts-node/esm src/database/seeder/index.ts admin"
   },
   "dependencies": {
     "@nestjs/common": "^12.7.3",
