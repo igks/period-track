@@ -7,7 +7,7 @@ export const authConfig = registerAs('auth', () => ({
   issuer: process.env.JWT_ISSUER || undefined,
   audience: process.env.JWT_AUDIENCE || undefined,
   secureCookies: process.env.NODE_ENV === 'production',
-  passwordHashLogN: parseInt(process.env.PASSWORD_HASH_LOGN ?? '17', 10),
+  passwordHashLogN: parseInt(process.env.PASSWORD_HASH_LOGIN ?? '17', 10),
   passwordHashR: parseInt(process.env.PASSWORD_HASH_R ?? '8', 10),
   passwordHashP: parseInt(process.env.PASSWORD_HASH_P ?? '1', 10),
   auditRetentionDays: parseInt(process.env.AUDIT_RETENTION_DAYS ?? '180', 10),

@@ -3,6 +3,7 @@ import { RegisterDto } from './register.request.js';
 import { LoginDto } from './login.request.js';
 import bcrypt from 'bcryptjs';
 import { vi } from 'vitest';
+import { UnauthorizedException } from '@nestjs/common';
 
 class MockUserRepository {
   findOne: ReturnType<typeof vi.fn>;
@@ -15,7 +16,7 @@ describe('AuthService password hashing (P3-2)', () => {
   let repo: MockUserRepository;
 
   beforeEach(() => {
-    process.env.PASSWORD_HASH_LOGN = '4';
+    process.env.PASSWORD_HASH_LOGIN = '4';
     repo = {
       findOne: vi.fn(),
       create: vi.fn((value: any) => value),
@@ -53,5 +54,45 @@ describe('AuthService password hashing (P3-2)', () => {
     repo.findOne.mockResolvedValue(null);
     await expect(service.login({ email: 'missing@b.c', password: 'x' } as LoginDto))
       .rejects.toThrow();
+  });
+
+  describe('AuthService.refresh (P3-3)', () => {
+    let jwtService: any;
+    let service: AuthService;
+    let repo: MockUserRepository;
+
+    beforeEach(() => {
+      process.env.PASSWORD_HASH_LOGIN = '4';
+      repo = {
+        findOne: vi.fn(),
+        create: vi.fn((value: any) => value),
+        save: vi.fn(async (value: any) => value),
+      };
+      jwtService = { sign: vi.fn(() => 'signed-token'), verify: vi.fn() };
+      service = new AuthService(repo as any, jwtService);
+    });
+
+    it('refresh without a token throws UnauthorizedException', async () => {
+      await expect(service.refresh()).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('refresh with an invalid token throws UnauthorizedException', async () => {
+      jwtService.verify.mockImplementation(() => {
+        throw new Error('invalid token');
+      });
+      await expect(service.refresh('garbage')).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('refresh recreates access and refresh tokens from a valid refresh token', async () => {
+      jwtService.verify.mockReturnValue({
+        sub: 1,
+        identity: 'a@b.c',
+        typ: 'refresh',
+      });
+      const result = await service.refresh('valid-token');
+      expect(result.access_token).toBe('signed-token');
+      expect(result.refresh_token).toBe('signed-token');
+      expect(jwtService.verify).toHaveBeenCalledWith('valid-token', { secret: expect.any(String) });
+    });
   });
 });

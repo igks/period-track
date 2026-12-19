@@ -53,7 +53,7 @@ describe('P3-1 auth endpoints', () => {
   });
 
   it('POST /auth/refresh is reachable', () => {
-    return request(app.getHttpServer()).post('/auth/refresh').expect(200);
+    return request(app.getHttpServer()).post('/auth/refresh').set('Cookie', 'refresh_token=abc123').expect(200);
   });
 
 });
