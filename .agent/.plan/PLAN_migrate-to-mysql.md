@@ -59,7 +59,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 |---|---|---|---|---|
 | 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | DONE | 1 | gate green |
-| 3 | Authentication (JWT) | IN REVIEW | 2 | gate green |
+| 3 | Authentication (JWT) | DONE | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
@@ -335,6 +335,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 2 | Phase 2 approved by owner | PR #3 merged into main; local branch deleted; plan-only commit `plan: phase 2 approved` pushed | - |
 | 2026-12-19 | 3 | Phase 3 closed, awaiting review | P3-2 password hashing, P3-3 JWT tokens+cookie rememberMe, P3-4 guards+strategies, P3-5 DTOs all complete; all tests pass | - |
 | 2026-12-19 | 3 | P3-1 — Create auth module | Created src/auth module (module, controller, service, DTOs), AppModule wired with TypeOrmModule.forRootAsync + AuthModule import; metadata verified | unit tests: auth.controller.spec.ts (5 tests pass); gate lint ✓ typecheck ✓ test ✓ | - |
+| 2026-12-19 | 3 | Phase 3 approved by owner | PR #4 merged into main; plan-only commit `plan: phase 3 approved` pushed | - |
 
 
 (End of file)
