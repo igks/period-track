@@ -58,7 +58,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
 | 1 | API scaffold & tooling | DONE | — | gate green |
-| 2 | Database schema & migrations | IN REVIEW | 1 | gate green |
+| 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | NOT STARTED | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
@@ -330,6 +330,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 2 | P2-4 — Create seeder | Created src/database/seeder/admin.seeder.ts, index.ts, seeder.interface.ts; admin seed inserts admin@period-track.local with hashed password | npm run seed:admin inserts admin user | - |
 | 2026-12-19 | 2 | P2-5 — Add migration scripts | Added typeorm script, migration:generate/migration:run/migration:revert/migration:run:prod/migration:revert:prod scripts, seed:admin script to package.json | All scripts available | - |
 | 2026-12-19 | 2 | Phase 2 (Database schema & migrations) | CLOSED — all tasks ticked [x], awaiting review | - |
+| 2026-12-19 | 2 | Phase 2 approved by owner | PR #3 merged into main; local branch deleted; plan-only commit `plan: phase 2 approved` pushed | - |
 
 
 (End of file)
