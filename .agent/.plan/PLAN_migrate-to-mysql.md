@@ -57,7 +57,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
-| 1 | API scaffold & tooling | IN REVIEW | — | gate green |
+| 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | NOT STARTED | 1 | gate green |
 | 3 | Authentication (JWT) | NOT STARTED | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
@@ -323,5 +323,6 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 1 | P1-5 | Added scripts: start, start:dev (env-cmd + watch), build, lint, typecheck, test, format; all pass |
 | 2026-12-19 | 1 | P1-6 | Mirrored core-api-nest ESLint flat config, Prettier, vitest; format:check passes on new files |
 | 2026-12-19 | 1 | Phase 1 (API scaffold & tooling) | CLOSED — all tasks ticked [x], PR #2 opened, branch `phase/1-api-scaffold-tooling` pushed, PR created | - |
+| 2026-12-19 | 1 | Phase 1 (API scaffold & tooling) | Approved by owner — PR #2 merged into main | - |
 
 (End of file)
