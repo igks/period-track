@@ -1,7 +1,8 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './login.request.js';
 import { RegisterDto } from './register.request.js';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -14,8 +15,18 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(200)
-  async login(@Body() body: LoginDto) {
-    return this.authService.login(body);
+  async login(@Body() body: LoginDto, @Res({ passthrough: true }) res: Response) {
+    const result = await this.authService.login(body);
+    const ttlMs =
+      body.rememberMe === true ? 30 * 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
+    res.cookie('refresh_token', result.refresh_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      path: '/auth',
+      maxAge: ttlMs,
+    });
+    return { access_token: result.access_token };
   }
 
   @Post('logout')

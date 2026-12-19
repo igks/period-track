@@ -56,16 +56,18 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 ## 2. Status board
 
 | # | Phase | Status | Depends on | Exit gate |
-|---|-------|--------|------------|-----------|
+|---|---|---|---|---|
 | 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | DONE | 1 | gate green |
-| 3 | Authentication (JWT) | IN PROGRESS | 2 | gate green |
+| 3 | Authentication (JWT) | IN REVIEW | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
 
 One PR per phase.
+
+---
 
 ---
 
@@ -155,22 +157,22 @@ One PR per phase.
   - Endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `POST /auth/refresh`.
   - Verify: Endpoints registered and reachable.
 
-- [ ] **P3-2 — Password hashing** (skill: nestjs-auth)
+- [x] **P3-2 — Password hashing** (skill: nestjs-auth)
   - Use bcrypt/scrypt with OWASP logN≥17.
   - Hash password on register; compare on login.
   - Verify: Register stores hashed password; login rejects wrong password.
 
-- [ ] **P3-3 — JWT access + refresh tokens** (skill: nestjs-auth)
+- [x] **P3-3 — JWT access + refresh tokens** (skill: nestjs-auth)
   - Separate secrets for access and refresh (each ≥32 bytes, must differ).
   - Access TTL 15m; refresh token in HttpOnly cookie.
   - Remember me: login body accepts `rememberMe`; when true, refresh TTL extended (e.g. 30 days), else short TTL (e.g. 7 days).
   - Verify: Login returns access token + sets refresh cookie; `rememberMe` extends cookie TTL.
 
-- [ ] **P3-4 — Guards and strategies** (skill: nestjs-auth)
+- [x] **P3-4 — Guards and strategies** (skill: nestjs-auth)
   - `JwtAuthGuard` for protected routes; `JwtRefreshStrategy` for refresh endpoint.
   - Verify: Unauthenticated request to protected route returns 401.
 
-- [ ] **P3-5 — Validation DTOs** (skill: nestjs-validation)
+- [x] **P3-5 — Validation DTOs** (skill: nestjs-validation)
   - class-validator DTOs for register/login requests (email, password constraints).
   - Verify: Invalid register/login payload returns 400 with validation errors.
 
@@ -331,6 +333,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 2 | P2-5 — Add migration scripts | Added typeorm script, migration:generate/migration:run/migration:revert/migration:run:prod/migration:revert:prod scripts, seed:admin script to package.json | All scripts available | - |
 | 2026-12-19 | 2 | Phase 2 (Database schema & migrations) | CLOSED — all tasks ticked [x], awaiting review | - |
 | 2026-12-19 | 2 | Phase 2 approved by owner | PR #3 merged into main; local branch deleted; plan-only commit `plan: phase 2 approved` pushed | - |
+| 2026-12-19 | 3 | Phase 3 closed, awaiting review | P3-2 password hashing, P3-3 JWT tokens+cookie rememberMe, P3-4 guards+strategies, P3-5 DTOs all complete; all tests pass | - |
 | 2026-12-19 | 3 | P3-1 — Create auth module | Created src/auth module (module, controller, service, DTOs), AppModule wired with TypeOrmModule.forRootAsync + AuthModule import; metadata verified | unit tests: auth.controller.spec.ts (5 tests pass); gate lint ✓ typecheck ✓ test ✓ | - |
 
 
