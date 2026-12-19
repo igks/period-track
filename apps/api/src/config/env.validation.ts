@@ -106,7 +106,7 @@ export class EnvironmentVariables {
   @IsInt()
   @Min(14)
   @Max(20)
-  PASSWORD_HASH_LOGN = 17;
+  PASSWORD_HASH_LOGIN = 17;
   @Type(() => Number)
   @IsInt()
   @Min(1)

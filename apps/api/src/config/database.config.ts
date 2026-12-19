@@ -1,7 +1,7 @@
 import { registerAs, ConfigType } from '@nestjs/config';
 
 export const databaseConfig = registerAs('database', () => ({
-  type: 'mysql',
+  type: 'mysql' as const,
   host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT ?? '3306', 10),
   username: process.env.DB_USERNAME,
