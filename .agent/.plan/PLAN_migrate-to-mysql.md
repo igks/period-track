@@ -13,7 +13,7 @@ Execute with the `plan-execute` skill: `execute .agent/.plan/PLAN_migrate-to-mys
 
 ### 0.1 Before you start
 - Confirm `firebaseConfig.js` (gitignored) exists at repo root so `npm run dev` works in the SPA during the frontend-swap phase.
-- Confirm MySQL 8.x is reachable locally for Phase 2+ (e2e requires MySQL with `.env.local` credentials).
+- Confirm MySQL 8.x is reachable locally for Phase 2+ (e2e requires MySQL with `.env.local` credentials). Create the database yourself using the credentials in `home/apps/core-api-nest/` (e.g. `.env.local` / `.env` there) before running migrations.
 - Working tree must be clean before starting a phase (commit or stash prior work).
 
 ### 0.2 Status legend
@@ -63,7 +63,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
-| 7 | Deploy | NOT STARTED | 6 | gate green |
+| 7 | Deploy | SKIPPED | 6 | gate green |
 
 One PR per phase.
 
@@ -74,17 +74,18 @@ One PR per phase.
 | ID | Decision | Default | Status |
 |----|----------|---------|--------|
 | D-1 | Backend framework | NestJS 12 + TypeORM + mysql2 (mirrors `core-api-nest`) | DECIDED |
-| D-2 | API package location | Sibling at `/home/igks/apps/period-track-api/` | DECIDED |
+| D-2 | API package location | Same repo as period-track (monorepo), at `apps/api/` | DECIDED |
 | D-3 | Database | MySQL 8.x, utf8mb4, timezone `+00:00` | DECIDED |
 | D-4 | Auth | JWT access + refresh tokens in HttpOnly cookies | DECIDED |
 | D-5 | Migration policy | Expand→contract (additive in N, destructive only in N+1) | DECIDED |
+| D-6 | Remember me | Login accepts `rememberMe` flag; when true, refresh token TTL extended (e.g. 30 days); otherwise short TTL (e.g. 7 days). Stored in same HttpOnly refresh cookie. | DECIDED |
 
 ---
 
 ## 4. Phase 1 — API scaffold & tooling
 
-- [ ] **P1-1 — Scaffold NestJS 12 app at `/home/igks/apps/period-track-api/`** (skill: nestjs-scaffold)
-  - Run `nest new period-track-api` with TypeScript, choose npm.
+- [ ] **P1-1 — Scaffold NestJS 12 app at `apps/api/`** (skill: nestjs-scaffold)
+  - Run `nest new apps/api` with TypeScript, choose npm.
   - Remove default app.controller/app.service; keep minimal `AppModule` and `main.ts`.
   - Verify: `npm run build` compiles to `dist/`.
 
@@ -162,7 +163,8 @@ One PR per phase.
 - [ ] **P3-3 — JWT access + refresh tokens** (skill: nestjs-auth)
   - Separate secrets for access and refresh (each ≥32 bytes, must differ).
   - Access TTL 15m; refresh token in HttpOnly cookie.
-  - Verify: Login returns access token + sets refresh cookie.
+  - Remember me: login body accepts `rememberMe`; when true, refresh TTL extended (e.g. 30 days), else short TTL (e.g. 7 days).
+  - Verify: Login returns access token + sets refresh cookie; `rememberMe` extends cookie TTL.
 
 - [ ] **P3-4 — Guards and strategies** (skill: nestjs-auth)
   - `JwtAuthGuard` for protected routes; `JwtRefreshStrategy` for refresh endpoint.
@@ -219,8 +221,8 @@ One PR per phase.
   - Verify: Stores load/sync via API.
 
 - [ ] **P5-4 — Update Login page** (skill: react-ui)
-  - Update `period-track/src/pages/Login.jsx` to call `/auth/login`.
-  - Verify: Login form submits to local API.
+  - Update `period-track/src/pages/Login.jsx` to call `/auth/login` with `rememberMe` checkbox.
+  - Verify: Login form submits to local API; `rememberMe` sent in payload.
 
 **Exit:** `npm run lint` passes in `period-track`; SPA dev server starts and `/login` submits to local API.
 
@@ -250,7 +252,9 @@ One PR per phase.
 
 ---
 
-## 10. Phase 7 — Deploy
+## 10. Phase 7 — Deploy [-] SKIPPED
+
+Owner will handle deployment; tasks below are for reference only and will not be executed by the agent.
 
 - [ ] **P7-1 — Build API and SPA** (skill: deploy)
   - `npm run build` in API package; `npm run build` in `period-track/`.
