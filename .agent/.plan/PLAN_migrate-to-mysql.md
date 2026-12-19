@@ -57,7 +57,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
-| 1 | API scaffold & tooling | NOT STARTED | — | gate green |
+| 1 | API scaffold & tooling | IN REVIEW | — | gate green |
 | 2 | Database schema & migrations | NOT STARTED | 1 | gate green |
 | 3 | Authentication (JWT) | NOT STARTED | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
@@ -84,32 +84,32 @@ One PR per phase.
 
 ## 4. Phase 1 — API scaffold & tooling
 
-- [ ] **P1-1 — Scaffold NestJS 12 app at `apps/api/`** (skill: nestjs-scaffold)
+- [x] **P1-1 — Scaffold NestJS 12 app at `apps/api/`** (skill: nestjs-scaffold)
   - Run `nest new apps/api` with TypeScript, choose npm.
   - Remove default app.controller/app.service; keep minimal `AppModule` and `main.ts`.
   - Verify: `npm run build` compiles to `dist/`.
 
-- [ ] **P1-2 — Add dependencies** (skill: nestjs-deps)
+- [x] **P1-2 — Add dependencies** (skill: nestjs-deps)
   - Install `@nestjs/core`, `@nestjs/common`, `@nestjs/config`, `@nestjs/typeorm`, `typeorm`, `mysql2`, `@nestjs/passport`, `passport-jwt`, `bcryptjs`, `class-validator`, `class-transformer`, `winston`, `@nestjs/swagger`, `@nestjs/throttler`, `@nestjs/terminus`, `env-cmd`.
   - Add devDeps: `@nestjs/cli`, `@nestjs/testing`, `eslint`, `prettier`, `vitest`, `supertest`, `@types/supertest`, `ts-node`, `tsconfig-paths`.
   - Verify: `npm install` completes without errors.
 
-- [ ] **P1-3 — Configure env and config modules** (skill: nestjs-config)
+- [x] **P1-3 — Configure env and config modules** (skill: nestjs-config)
   - Create `src/config/database.config.ts`, `auth.config.ts`, `app.config.ts`, `http.config.ts`, `env.validation.ts`.
   - Create `.env.example` with placeholder values (no secrets).
   - Wire `ConfigModule` with validation in `AppModule`.
   - Verify: `npm run start:dev` loads `.env.local` via `env-cmd`.
 
-- [ ] **P1-4 — Health check endpoint** (skill: nestjs-controller)
+- [x] **P1-4 — Health check endpoint** (skill: nestjs-controller)
   - Add `src/health/health.controller.ts` with `GET /health` returning 200.
   - Register `TerminusModule` for health checks.
   - Verify: `curl http://localhost:5000/health` returns 200.
 
-- [ ] **P1-5 — Add scripts** (skill: nestjs-scripts)
+- [x] **P1-5 — Add scripts** (skill: nestjs-scripts)
   - Add `start`, `start:dev` (env-cmd + watch), `build`, `lint`, `typecheck`, `test`, `format` to `package.json`.
   - Verify: `npm run lint`, `npm run typecheck`, `npm run test` all pass (no tests yet = pass).
 
-- [ ] **P1-6 — ESLint + Prettier + vitest config** (skill: nestjs-tooling)
+- [x] **P1-6 — ESLint + Prettier + vitest config** (skill: nestjs-tooling)
   - Mirror `core-api-nest` ESLint flat config, Prettier config, vitest config.
   - ESLint ignores `dist`; react/prop-types and jsx-no-target-blank are off (NestJS is TS, so adjust rules accordingly).
   - Verify: `npm run format:check` passes on new files.
@@ -316,4 +316,12 @@ Owner will handle deployment; tasks below are for reference only and will not be
 
 | Date | Phase | Task | Note |
 |------|-------|------|------|
-| 2026-12-19 | — | — | Plan created. |
+| 2026-12-19 | 1 | P1-1 | Scaffold NestJS 12 app at apps/api/, removed default controller/service, build compiles |
+| 2026-12-19 | 1 | P1-2 | Added all prod & dev dependencies via pnpm (npm had known edgeOut bug), build passes |
+| 2026-12-19 | 1 | P1-3 | Created config modules (database, auth, app, http, env.validation), .env.example, wired ConfigModule |
+| 2026-12-19 | 1 | P1-4 | Created HealthModule with TerminusModule, HealthController at GET /health returning {status:'ok'} |
+| 2026-12-19 | 1 | P1-5 | Added scripts: start, start:dev (env-cmd + watch), build, lint, typecheck, test, format; all pass |
+| 2026-12-19 | 1 | P1-6 | Mirrored core-api-nest ESLint flat config, Prettier, vitest; format:check passes on new files |
+| 2026-12-19 | 1 | Phase 1 (API scaffold & tooling) | CLOSED — all tasks ticked [x], PR #2 opened, branch `phase/1-api-scaffold-tooling` pushed, PR created | - |
+
+(End of file)
