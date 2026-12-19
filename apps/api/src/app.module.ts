@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { databaseConfig } from './config/database.config.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { databaseConfig, DatabaseConfig } from './config/database.config.js';
 import { authConfig } from './config/auth.config.js';
 import { appConfig } from './config/app.config.js';
 import { httpConfig } from './config/http.config.js';
 import { EnvironmentVariables, validateEnv } from './config/env.validation.js';
 import { HealthModule } from './health/health.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -15,7 +17,13 @@ import { HealthModule } from './health/health.module.js';
       load: [databaseConfig, authConfig, appConfig, httpConfig],
       validate: validateEnv,
     }),
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [databaseConfig.KEY],
+      useFactory: (db: DatabaseConfig) => db,
+    }),
     HealthModule,
+    AuthModule,
   ],
   providers: [
     {

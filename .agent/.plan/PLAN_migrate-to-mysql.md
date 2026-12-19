@@ -59,7 +59,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 |---|-------|--------|------------|-----------|
 | 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | DONE | 1 | gate green |
-| 3 | Authentication (JWT) | NOT STARTED | 2 | gate green |
+| 3 | Authentication (JWT) | IN PROGRESS | 2 | gate green |
 | 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
@@ -150,7 +150,7 @@ One PR per phase.
 
 ## 6. Phase 3 — Authentication (JWT)
 
-- [ ] **P3-1 — Create auth module** (skill: nestjs-auth)
+- [x] **P3-1 — Create auth module** (skill: nestjs-auth)
   - Create `src/auth/auth.module.ts`, `auth.controller.ts`, `auth.service.ts`.
   - Endpoints: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `POST /auth/refresh`.
   - Verify: Endpoints registered and reachable.
@@ -331,6 +331,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 2 | P2-5 — Add migration scripts | Added typeorm script, migration:generate/migration:run/migration:revert/migration:run:prod/migration:revert:prod scripts, seed:admin script to package.json | All scripts available | - |
 | 2026-12-19 | 2 | Phase 2 (Database schema & migrations) | CLOSED — all tasks ticked [x], awaiting review | - |
 | 2026-12-19 | 2 | Phase 2 approved by owner | PR #3 merged into main; local branch deleted; plan-only commit `plan: phase 2 approved` pushed | - |
+| 2026-12-19 | 3 | P3-1 — Create auth module | Created src/auth module (module, controller, service, DTOs), AppModule wired with TypeOrmModule.forRootAsync + AuthModule import; metadata verified | unit tests: auth.controller.spec.ts (5 tests pass); gate lint ✓ typecheck ✓ test ✓ | - |
 
 
 (End of file)
