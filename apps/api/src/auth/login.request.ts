@@ -1,5 +1,7 @@
+import { IsEmail, IsString, IsBoolean } from 'class-validator';
+
 export class LoginDto {
-  email!: string;
-  password!: string;
-  rememberMe?: boolean;
+  @IsEmail() email!: string;
+  @IsString() password!: string;
+  @IsBoolean() rememberMe?: boolean;
 }
