@@ -60,7 +60,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
-| 4 | Period logs CRUD API | IN PROGRESS | 3 | gate green |
+| 4 | Period logs CRUD API | IN REVIEW | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
@@ -341,6 +341,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 4 | P4-3 — POST /periods | Added create method with duplicate-date conflict check; controller @Post() guarded by JwtAuthGuard; tests pass | duplicate date throws ConflictException, save creates record | ConflictException ✓ | - |
 | 2026-12-19 | 4 | P4-4 — DELETE /periods/:id | Added service.remove with NotFoundException (404) when missing and ForbiddenException (403) when not owner; controller @Delete(':id') guarded by JwtAuthGuard; tests pass | user A cannot delete user B log (403) | 403 on non-owner ✓ | - |
 | 2026-12-19 | 4 | P4-5 — API client stub in SPA | Created src/services/api.js fetch client, base URL from env; placeholder only wired in Phase 5; lint passes | stub exists ✓ | - |
+| 2026-12-19 | 4 | Phase 4 (Period logs CRUD API) | CLOSED — all tasks ticked [x] (P4-1..P4-5), gate green (lint ✓ typecheck ✓ test 20/20 ✓ build ✓); awaiting review | - |
 
 
 (End of file)
