@@ -1,6 +1,6 @@
 import { PeriodsService } from './periods.service.js';
 import { Between } from 'typeorm';
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { vi } from 'vitest';
 
 class MockPeriodLogRepository {
@@ -77,5 +77,40 @@ describe('P4-3 POST /periods', () => {
       user_id: 1,
       log_date: new Date('2026-01-02'),
     } as any);
+  });
+});
+
+describe('P4-4 DELETE /periods/:id', () => {
+  let repo: MockPeriodLogRepository;
+  let service: PeriodsService;
+
+  beforeEach(() => {
+    repo = {
+      findOne: vi.fn(),
+      create: vi.fn((value: any) => value),
+      save: vi.fn(async (value: any) => value),
+      delete: vi.fn(),
+    };
+    service = new PeriodsService(repo as any);
+  });
+
+  it('throws NotFoundException when period log does not exist', async () => {
+    repo.findOne.mockResolvedValue(null);
+    await expect(service.remove(1, '999')).rejects.toThrow(
+      NotFoundException,
+    );
+  });
+
+  it('forbids deleting another user log', async () => {
+    repo.findOne.mockResolvedValue({ id: 5, user_id: 2 });
+    await expect(service.remove(1, '5')).rejects.toThrow(
+      ForbiddenException,
+    );
+  });
+
+  it('deletes the log owned by the requester', async () => {
+    repo.findOne.mockResolvedValue({ id: 7, user_id: 1 });
+    await service.remove(1, '7');
+    expect(repo.delete).toHaveBeenCalledWith('7');
   });
 });

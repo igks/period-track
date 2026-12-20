@@ -194,7 +194,7 @@ One PR per phase.
   - Create a period log; `log_date` unique per user.
   - Verify: Duplicate date for same user returns 409.
 
-- [ ] **P4-4 — DELETE /periods/:id** (skill: nestjs-crud)
+- [x] **P4-4 — DELETE /periods/:id** (skill: nestjs-crud)
   - Delete a period log with ownership check.
   - Verify: User A cannot delete User B's log (403/404).
 
@@ -339,6 +339,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 4 | P4-1 — Create periods module | Created src/periods (module, controller, service, entity re-export), registered PeriodsModule in AppModule; P4-1 unit test passes | Module registered in AppModule ✓ | - |
 | 2026-12-19 | 4 | P4-2 — GET /periods | Added service.findAll filtering by user_id and optional date range; controller GET /periods guarded by JwtAuthGuard; tests pass | user_id filter + date range ✓ | - |
 | 2026-12-19 | 4 | P4-3 — POST /periods | Added create method with duplicate-date conflict check; controller @Post() guarded by JwtAuthGuard; tests pass | duplicate date throws ConflictException, save creates record | ConflictException ✓ | - |
+| 2026-12-19 | 4 | P4-4 — DELETE /periods/:id | Added service.remove with NotFoundException (404) when missing and ForbiddenException (403) when not owner; controller @Delete(':id') guarded by JwtAuthGuard; tests pass | user A cannot delete user B log (403) | 403 on non-owner ✓ | - |
 
 
 (End of file)

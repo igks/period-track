@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Between } from 'typeorm';
@@ -31,5 +31,16 @@ export class PeriodsService {
       log_date: new Date(dto.log_date),
     } as PeriodLog);
     return { id: saved.id, user_id: saved.user_id, log_date: saved.log_date };
+  }
+
+  async remove(userId: number, id: number) {
+    const existing = await this.periodLogs.findOne({ where: { id } });
+    if (!existing) {
+      throw new NotFoundException('Period log not found');
+    }
+    if (existing.user_id !== userId) {
+      throw new ForbiddenException('You are not the owner of this period log');
+    }
+    await this.periodLogs.delete(id);
   }
 }
