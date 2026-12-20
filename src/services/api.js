@@ -1,10 +1,8 @@
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL;
-// In dev, route API calls through the Vite proxy (/api) so the browser uses its
-// own origin instead of hitting the API host directly (avoids CORS/IPv6 issues).
-const defaultBaseUrl =
-  import.meta.env.DEV && /^https?:\/\/(localhost|127\.0\.0\.1)/.test(configuredBaseUrl ?? '')
-    ? '/api'
-    : (configuredBaseUrl ?? '/api');
+// Use the same-origin proxy (/api) in dev and whenever the configured URL points
+// at localhost, so the browser never hits the API host directly.
+const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(configuredBaseUrl ?? '');
+const defaultBaseUrl = !configuredBaseUrl || isLocalhost ? '/api' : configuredBaseUrl;
 
 let accessToken = null;
 
