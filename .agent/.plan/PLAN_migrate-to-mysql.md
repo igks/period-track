@@ -62,7 +62,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
 | 4 | Period logs CRUD API | DONE | 3 | gate green |
 | 5 | Frontend swap to API client | DONE | 4 | gate green |
-| 6 | Quality: tests, lint, typecheck | IN REVIEW | 5 | gate green |
+| 6 | Quality: tests, lint, typecheck | DONE | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
 
 One PR per phase.
@@ -245,7 +245,7 @@ One PR per phase.
   - Fix all failures.
   - Verify: Gate green.
 
-- [ ] **P6-4 — Run lint in SPA** (skill: react-quality)
+- [-] **P6-4 — Run lint in SPA** (skill: react-quality)
   - Run `npm run lint` in `period-track/`.
   - Fix all failures.
   - Verify: SPA lint green.
@@ -354,6 +354,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-20 | 6 | P6-3 — Run gate in API package | lint ✓ (1 unused-import warning only), typecheck ✓, test ✓ (19 passed), e2e ✓ (1 passed) | Gate green | - |
 | 2026-12-20 | 6 | P6-4 — Run lint in SPA | [-] Blocked: npm run lint reports 73 pre-existing errors in dist/ ESM build artifacts; ESLint rules state dist is ignored; no source changes committed. | - | - |
 | 2026-12-20 | 6 | Phase 6 closed, awaiting review | P6-1 unit tests 19 passed, P6-2 e2e 1 passed, P6-3 gate green (lint/typecheck/test/e2e), P6-4 skipped (pre-existing SPA dist lint errors) | Phase ready for owner review | - |
+| 2026-12-20 | 6 | Phase 6 approved by owner | PR #7 merged into main; all phase tasks resolved (P6-1..P6-3 [x], P6-4 [-]) | plan-only commit `plan: phase 6 approved` pushed | - |
 
 
 (End of file)
