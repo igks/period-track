@@ -32,7 +32,7 @@ export class PeriodsController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  async remove(@Param('id') id: number) {
+  async remove(@Req() req: RequestWithUser, @Param('id') id: number) {
     return this.periodsService.remove(req.user.sub, id);
   }
 }
