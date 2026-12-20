@@ -1,5 +1,6 @@
 import { PeriodsService } from './periods.service.js';
 import { Between } from 'typeorm';
+import { ConflictException } from '@nestjs/common';
 import { vi } from 'vitest';
 
 class MockPeriodLogRepository {
@@ -39,5 +40,42 @@ describe('P4-2 GET /periods', () => {
       where: { user_id: 1, log_date: Between('2026-01-01', '2026-01-31') },
       order: { created_at: 'DESC' },
     });
+  });
+});
+
+describe('P4-3 POST /periods', () => {
+  let repo: MockPeriodLogRepository;
+  let service: PeriodsService;
+
+  beforeEach(() => {
+    repo = {
+      find: vi.fn(),
+      findOne: vi.fn(),
+      create: vi.fn((value: any) => value),
+      save: vi.fn(async (value: any) => value),
+      delete: vi.fn(),
+    };
+    service = new PeriodsService(repo as any);
+  });
+
+  it('throws ConflictException when log_date already exists for user', async () => {
+    repo.findOne.mockResolvedValue({ id: 1, user_id: 1, log_date: '2026-01-01' });
+    await expect(service.create(1, { log_date: '2026-01-01' } as any)).rejects.toThrow(
+      ConflictException,
+    );
+    expect(repo.findOne).toHaveBeenCalledWith({
+      where: { user_id: 1, log_date: '2026-01-01' },
+    });
+  });
+
+  it('creates a new period log when date does not exist for user', async () => {
+    repo.findOne.mockResolvedValue(null);
+    repo.save.mockResolvedValue({ id: 1, user_id: 1, log_date: new Date('2026-01-02') });
+    const result = await service.create(1, { log_date: '2026-01-02' } as any);
+    expect(result).toEqual({ id: 1, user_id: 1, log_date: new Date('2026-01-02') });
+    expect(repo.save).toHaveBeenCalledWith({
+      user_id: 1,
+      log_date: new Date('2026-01-02'),
+    } as any);
   });
 });

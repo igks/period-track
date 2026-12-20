@@ -1,6 +1,7 @@
-import { Controller, Get, Query, UseGuards, Req } from '@nestjs/common';
+import { Controller, Get, Post, Body, UseGuards, Query, Req } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { PeriodsService } from './periods.service.js';
+import { PeriodLogCreateDto } from './period-log.request.js';
 
 interface RequestWithUser extends Request {
   user: { sub: number; identity: string };
@@ -18,5 +19,14 @@ export class PeriodsController {
     @Query('to') to?: string,
   ) {
     return this.periodsService.findAll(req.user.sub, from, to);
+  }
+
+  @Post()
+  @UseGuards(JwtAuthGuard)
+  async create(
+    @Req() req: RequestWithUser,
+    @Body() dto: PeriodLogCreateDto,
+  ) {
+    return this.periodsService.create(req.user.sub, dto);
   }
 }

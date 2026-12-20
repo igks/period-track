@@ -190,7 +190,7 @@ One PR per phase.
   - List period logs for authenticated user, optional date range filter.
   - Verify: Returns only the authenticated user's logs.
 
-- [ ] **P4-3 — POST /periods** (skill: nestjs-crud)
+- [x] **P4-3 — POST /periods** (skill: nestjs-crud)
   - Create a period log; `log_date` unique per user.
   - Verify: Duplicate date for same user returns 409.
 
@@ -338,6 +338,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 3 | Phase 3 approved by owner | PR #4 merged into main; plan-only commit `plan: phase 3 approved` pushed | - |
 | 2026-12-19 | 4 | P4-1 — Create periods module | Created src/periods (module, controller, service, entity re-export), registered PeriodsModule in AppModule; P4-1 unit test passes | Module registered in AppModule ✓ | - |
 | 2026-12-19 | 4 | P4-2 — GET /periods | Added service.findAll filtering by user_id and optional date range; controller GET /periods guarded by JwtAuthGuard; tests pass | user_id filter + date range ✓ | - |
+| 2026-12-19 | 4 | P4-3 — POST /periods | Added create method with duplicate-date conflict check; controller @Post() guarded by JwtAuthGuard; tests pass | duplicate date throws ConflictException, save creates record | ConflictException ✓ | - |
 
 
 (End of file)
