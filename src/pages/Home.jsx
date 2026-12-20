@@ -5,17 +5,15 @@ import { AddLogModal } from "../components/AddLogModal";
 import { FloatButton } from "../components/FloatButton";
 import { Loader } from "../components/Loader";
 import { Space } from "../components/Space";
-import useFirebaseAuth from "../hooks/useFirebaseAuth";
-import { getLog, updateLog } from "../services/database";
 import { useLog } from "../states/logState";
 import { useUser } from "../states/userState";
 import { CardSummary } from "./../components/CardSummary";
 import { summarize } from "./../utils/summarize";
+import { api } from "../services/api";
 
 export const Home = () => {
-  const { user } = useUser((state) => state);
   const { sortedData, setSortedData, setTable } = useLog((state) => state);
-  const { logout } = useFirebaseAuth();
+  const { user, resetUser } = useUser((state) => ({ user: state.user, resetUser: state.resetUser }));
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -23,8 +21,7 @@ export const Home = () => {
 
   const loadRecord = async () => {
     setLoading(true);
-
-    const res = await getLog();
+    const res = await sortedData.length > 0 ? Promise.resolve(sortedData) : api.getPeriods();
     const sortedRecord = res.sort((a, b) => b.index - a.index);
     setSortedData(sortedRecord);
   };
@@ -39,15 +36,13 @@ export const Home = () => {
   const updateDateHandler = async (date) => {
     if (!date) return;
     if (!confirm("Apakah yakin ingin menambah data?")) return;
-
-    const index = sortedData.length + 1;
-    const newDate = {
-      index,
-      date,
-    };
-    const newDates = [newDate, ...sortedData];
-    await updateLog(newDates);
+    await api.addPeriod({ index: sortedData.length + 1, date });
     loadRecord();
+  };
+
+  const handleLogout = async () => {
+    await api.logout();
+    resetUser();
   };
 
   useEffect(() => {
@@ -92,7 +87,7 @@ export const Home = () => {
       <Space height={20} />
       <Link to="/detail">Lihat Detail</Link>
       <Space width={20} height={20} />
-      <Link to="#" onClick={logout}>
+      <Link to="#" onClick={handleLogout}>
         Logout
       </Link>
     </Container>

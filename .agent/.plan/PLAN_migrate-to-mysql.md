@@ -213,7 +213,7 @@ One PR per phase.
   - Create `period-track/src/services/api.js` with fetch, auth header, base URL `http://localhost:5000/api` (dev).
   - Verify: Client instantiates without errors.
 
-- [ ] **P5-2 — Replace Firebase services** (skill: react-refactor)
+- [x] **P5-2 — Replace Firebase services** (skill: react-refactor)
   - Replace `period-track/src/services/fb.js` and `database.js` imports with `api.js`.
   - Remove Firebase dependencies where no longer used.
   - Verify: `npm run lint` passes in `period-track/`.
@@ -344,6 +344,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 4 | Phase 4 (Period logs CRUD API) | CLOSED — all tasks ticked [x] (P4-1..P4-5), gate green (lint ✓ typecheck ✓ test 20/20 ✓ build ✓); awaiting review | - |
 | 2026-12-19 | 4 | Phase 4 approved by owner | PR #5 merged into main; plan-only commit `plan: phase 4 approved` pushed | - |
 | 2026-12-20 | 5 | P5-1 — Create API client | Rewrote src/services/api.js (fetch client, auth header Bearer token, base URL http://localhost:5000/api); client instantiates without errors | api loads OK; baseURL http://localhost:5000/api | - |
+| 2026-12-20 | 5 | P5-2 — Replace Firebase services | Replaced fb.js/database.js with api.js fetch client; added auth/periods methods; deleted useFirebaseAuth.jsx; removed firebase dep from package.json; lint passes | api loads OK; lint ✓ | - |
 
 
 (End of file)

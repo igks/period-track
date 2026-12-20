@@ -42,4 +42,44 @@ export const api = {
     api.setAccessToken(data.access_token);
     return data;
   },
+  async logout() {
+    await fetch(`${defaultBaseUrl}/auth/logout`, {
+      method: 'POST',
+      credentials: 'include',
+    });
+    api.setAccessToken(null);
+  },
+  async getPeriods() {
+    const headers = {};
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+    const res = await fetch(`${defaultBaseUrl}/periods`, { headers, credentials: 'include' });
+    return res.json();
+  },
+  async addPeriod(log_date) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+    const res = await fetch(`${defaultBaseUrl}/periods`, {
+      method: 'POST',
+      headers,
+      credentials: 'include',
+      body: JSON.stringify({ log_date }),
+    });
+    return res.json();
+  },
+  async removePeriod(id) {
+    const headers = {};
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+    const res = await fetch(`${defaultBaseUrl}/periods/${id}`, {
+      method: 'DELETE',
+      headers,
+      credentials: 'include',
+    });
+    return res.status;
+  },
 };
