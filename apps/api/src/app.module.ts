@@ -32,8 +32,8 @@ import { PeriodsModule } from './periods/periods.module.js';
   providers: [
     {
       provide: EnvironmentVariables,
-      useFactory: validateEnv,
-      inject: [ConfigService],
+      useFactory: () => validateEnv(process.env),
+      inject: [],
     },
     {
       provide: APP_GUARD,

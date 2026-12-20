@@ -1,0 +1,10 @@
+process.env.DB_HOST ??= 'localhost';
+process.env.DB_PORT ??= '3306';
+process.env.DB_USERNAME ??= 'period_dev';
+process.env.DB_PASSWORD ??= 'period_dev';
+process.env.DB_COLLECTION ??= 'period_dev';
+process.env.JWT_ACCESS_SECRET ??= 'Pqoxb9ISz6hiwcggGuLlQHV1urQig/scIH3TvL7XipE=';
+process.env.JWT_REFRESH_SECRET ??= '/xjU5kWrnFHnh/YKjx/8xolwkMktNGAxBNmt4Mq/48c=';
+process.env.JWT_ACCESS_TTL ??= '15m';
+process.env.JWT_ISSUER ??= 'period-track-e2e';
+process.env.JWT_AUDIENCE ??= 'period-track-e2e';
