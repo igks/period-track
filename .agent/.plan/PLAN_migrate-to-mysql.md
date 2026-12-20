@@ -236,7 +236,7 @@ One PR per phase.
   - Unit tests for auth service, periods service, database module.
   - Verify: Unit tests pass.
 
-- [ ] **P6-2 — Write e2e tests** (skill: nestjs-e2e)
+- [!] **P6-2 — Write e2e tests** (skill: nestjs-e2e)
   - E2e tests for register/login/protected-route/periods CRUD against live MySQL.
   - Verify: E2e tests pass against local MySQL.
 
