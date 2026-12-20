@@ -41,14 +41,12 @@ export class AuthController {
     return { access_token: result.access_token };
   }
 
-  @Public()
   @Post('logout')
   @HttpCode(204)
   async logout() {
     await this.authService.logout();
   }
 
-  @Public()
   @Post('refresh')
   @HttpCode(200)
   async refresh(@Headers('cookie') cookieHeader?: string) {
