@@ -60,7 +60,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 1 | API scaffold & tooling | DONE | — | gate green |
 | 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
-| 4 | Period logs CRUD API | NOT STARTED | 3 | gate green |
+| 4 | Period logs CRUD API | IN REVIEW | 3 | gate green |
 | 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
@@ -182,23 +182,23 @@ One PR per phase.
 
 ## 7. Phase 4 — Period logs CRUD API
 
-- [ ] **P4-1 — Create periods module** (skill: nestjs-crud)
+- [x] **P4-1 — Create periods module** (skill: nestjs-crud)
   - Create `src/periods/periods.module.ts`, `periods.controller.ts`, `periods.service.ts`, `periods.entity.ts`.
   - Verify: Module registered in `AppModule`.
 
-- [ ] **P4-2 — GET /periods** (skill: nestjs-crud)
+- [x] **P4-2 — GET /periods** (skill: nestjs-crud)
   - List period logs for authenticated user, optional date range filter.
   - Verify: Returns only the authenticated user's logs.
 
-- [ ] **P4-3 — POST /periods** (skill: nestjs-crud)
+- [x] **P4-3 — POST /periods** (skill: nestjs-crud)
   - Create a period log; `log_date` unique per user.
   - Verify: Duplicate date for same user returns 409.
 
-- [ ] **P4-4 — DELETE /periods/:id** (skill: nestjs-crud)
+- [x] **P4-4 — DELETE /periods/:id** (skill: nestjs-crud)
   - Delete a period log with ownership check.
   - Verify: User A cannot delete User B's log (403/404).
 
-- [ ] **P4-5 — API client stub in SPA** (skill: react-api-client)
+- [x] **P4-5 — API client stub in SPA** (skill: react-api-client)
   - Create `period-track/src/services/api.js` (fetch client, base URL from env).
   - Placeholder only; wired in Phase 5.
   - Verify: `npm run lint` passes in `period-track/`.
@@ -336,6 +336,12 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 3 | Phase 3 closed, awaiting review | P3-2 password hashing, P3-3 JWT tokens+cookie rememberMe, P3-4 guards+strategies, P3-5 DTOs all complete; all tests pass | - |
 | 2026-12-19 | 3 | P3-1 — Create auth module | Created src/auth module (module, controller, service, DTOs), AppModule wired with TypeOrmModule.forRootAsync + AuthModule import; metadata verified | unit tests: auth.controller.spec.ts (5 tests pass); gate lint ✓ typecheck ✓ test ✓ | - |
 | 2026-12-19 | 3 | Phase 3 approved by owner | PR #4 merged into main; plan-only commit `plan: phase 3 approved` pushed | - |
+| 2026-12-19 | 4 | P4-1 — Create periods module | Created src/periods (module, controller, service, entity re-export), registered PeriodsModule in AppModule; P4-1 unit test passes | Module registered in AppModule ✓ | - |
+| 2026-12-19 | 4 | P4-2 — GET /periods | Added service.findAll filtering by user_id and optional date range; controller GET /periods guarded by JwtAuthGuard; tests pass | user_id filter + date range ✓ | - |
+| 2026-12-19 | 4 | P4-3 — POST /periods | Added create method with duplicate-date conflict check; controller @Post() guarded by JwtAuthGuard; tests pass | duplicate date throws ConflictException, save creates record | ConflictException ✓ | - |
+| 2026-12-19 | 4 | P4-4 — DELETE /periods/:id | Added service.remove with NotFoundException (404) when missing and ForbiddenException (403) when not owner; controller @Delete(':id') guarded by JwtAuthGuard; tests pass | user A cannot delete user B log (403) | 403 on non-owner ✓ | - |
+| 2026-12-19 | 4 | P4-5 — API client stub in SPA | Created src/services/api.js fetch client, base URL from env; placeholder only wired in Phase 5; lint passes | stub exists ✓ | - |
+| 2026-12-19 | 4 | Phase 4 (Period logs CRUD API) | CLOSED — all tasks ticked [x] (P4-1..P4-5), gate green (lint ✓ typecheck ✓ test 20/20 ✓ build ✓); awaiting review | - |
 
 
 (End of file)
