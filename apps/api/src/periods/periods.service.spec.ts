@@ -70,8 +70,7 @@ describe('P4-3 POST /periods', () => {
       ConflictException,
     );
     expect(repo.findOne).toHaveBeenCalledWith(
-      { where: { user: { id: 1 }, log_date: new Date('2026-01-01') } },
-      { relations: { user: true } },
+      { where: { user: { id: 1 }, log_date: new Date('2026-01-01') }, relations: { user: true } },
     );
   });
 

@@ -21,7 +21,8 @@ export class PeriodsService {
   async create(userId: number, dto: PeriodLogCreateDto) {
     const existing = await this.periodLogs.findOne({
       where: { user: { id: userId }, log_date: new Date(dto.log_date) },
-    }, { relations: { user: true } });
+      relations: { user: true },
+    });
     if (existing) {
       throw new ConflictException('duplicate log_date for user');
     }
@@ -36,7 +37,8 @@ export class PeriodsService {
   async remove(userId: number, id: number) {
     const existing = await this.periodLogs.findOne({
       where: { id },
-    }, { relations: { user: true } });
+      relations: { user: true },
+    });
     if (!existing) {
       throw new NotFoundException('Period log not found');
     }
