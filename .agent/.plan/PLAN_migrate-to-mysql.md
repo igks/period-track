@@ -61,7 +61,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
 | 4 | Period logs CRUD API | DONE | 3 | gate green |
-| 5 | Frontend swap to API client | IN REVIEW | 4 | gate green |
+| 5 | Frontend swap to API client | DONE | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
 
@@ -347,7 +347,8 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-20 | 5 | P5-2 — Replace Firebase services | Replaced fb.js/database.js with api.js fetch client; added auth/periods methods; deleted useFirebaseAuth.jsx; removed firebase dep from package.json; lint passes | api loads OK; lint ✓ | - |
 | 2026-12-20 | 5 | P5-3 — Update zustand stores | useLog now fetches periods via api.getPeriods and adds via api.addPeriod store actions; Home.jsx uses store fetchPeriods/addPeriod instead of direct api calls | stores load/sync via API ✓ | - |
 | 2026-12-20 | 5 | P5-4 — Update Login page | Login.jsx now calls api.login with rememberMe checkbox; rememberMe sent in payload; login sets user state | Login form submits to local API; rememberMe in payload ✓ | - |
-| 2026-12-20 | 5 | Phase 5 closed | P5-1..P5-4 complete; frontend swap to API client done; lint ✓ in period-track/ | Phase ready for owner review | - |
+| 2026-12-20 | 5 | Phase 5 approved by owner | PR #6 merged; all tasks [x]; firebase cleanup deferred to final phase | plan-only commit `plan: phase 5 approved` pushed, local branch deleted | - |
+| 2026-12-20 | 5 | Phase 5 closed, awaiting review | P5-1..P5-4 complete; frontend swap to API client done; lint ✓ in period-track/ | Phase ready for owner review | - |
 
 
 (End of file)
