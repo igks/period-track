@@ -46,7 +46,10 @@ export class AuthService {
     if (!valid) {
       throw new UnauthorizedException('Invalid email or password');
     }
-    const access_token = this.jwtService.sign({ sub: found.id }, { expiresIn: '15m' });
+    const access_token = this.jwtService.sign(
+      { sub: found.id, typ: 'access' },
+      { expiresIn: '15m' },
+    );
     const ttl = dto.rememberMe === true ? '30d' : '7d';
     const refresh_token = this.jwtService.sign(
       {
@@ -64,7 +67,9 @@ export class AuthService {
     return;
   }
 
-  async refresh(refreshToken?: string): Promise<{ access_token: string; refresh_token: string }> {
+  async refresh(
+    refreshToken?: string,
+  ): Promise<{ access_token: string; refresh_token: string; identity: string }> {
     if (!refreshToken) {
       throw new UnauthorizedException('Refresh token is required');
     }
@@ -88,6 +93,6 @@ export class AuthService {
       { sub, identity: payload.identity ?? '', jti: crypto.randomUUID(), typ: 'refresh' },
       { secret: process.env.JWT_REFRESH_SECRET ?? '', expiresIn: '7d' },
     );
-    return { access_token, refresh_token };
+    return { access_token, refresh_token, identity: payload.identity ?? '' };
   }
 }

@@ -6,7 +6,7 @@ import { Space } from "../components/Space";
 import { useLog } from "../states/logState";
 
 export const Detail = () => {
-  const { table } = useLog((state) => state);
+  const { table, sortedData } = useLog((state) => state);
   const sortedTable = table.sort((a, b) => a.index - b.index);
 
   const summaries = [];
@@ -48,10 +48,9 @@ export const Detail = () => {
       <Link to="/">Home</Link>
       <Space height={10} />
 
-      {summaries.map((summary, index) => {
-        return (
+      {summaries.length === 0 ? (
+        sortedData.length > 0 ? (
           <Card
-            key={`details-${index}`}
             style={{
               width: "18rem",
               padding: "5px",
@@ -59,11 +58,36 @@ export const Detail = () => {
             }}
           >
             <CardBody>
-              <SectionSummary data={summary.data} />
+              <p className="mb-2">
+                Data terakhir:{" "}
+                {dayjs(sortedData[0].date).format("DD MMM YYYY")}
+              </p>
+              <p className="text-muted mb-0">
+                Butuh minimal 2 data untuk detail siklus.
+              </p>
             </CardBody>
           </Card>
-        );
-      })}
+        ) : (
+          <p className="text-center mt-3">No data available</p>
+        )
+      ) : (
+        summaries.map((summary, index) => {
+          return (
+            <Card
+              key={`details-${index}`}
+              style={{
+                width: "18rem",
+                padding: "5px",
+                marginBottom: "10px",
+              }}
+            >
+              <CardBody>
+                <SectionSummary data={summary.data} />
+              </CardBody>
+            </Card>
+          );
+        })
+      )}
     </Container>
   );
 };

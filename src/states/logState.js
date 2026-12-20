@@ -9,12 +9,12 @@ export const useLog = create((set) => ({
   resetLog: () => set({ table: [], sortedData: [] }),
   fetchPeriods: async () => {
     const records = await api.getPeriods();
-    set({ sortedData: records });
-    return records;
+    const list = Array.isArray(records) ? records : [];
+    set({ sortedData: list });
+    return list;
   },
   addPeriod: async (logDate) => {
     const saved = await api.addPeriod(logDate);
-    set((state) => ({ sortedData: [saved, ...state.sortedData] }));
     return saved;
   },
 }));

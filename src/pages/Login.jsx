@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
-import {
-  Button,
-  Card,
-  Form,
-  FormGroup,
-  Input,
-  Label,
-} from "reactstrap";
+import { Button, Card, Form, FormGroup, Input, Label } from "reactstrap";
 import { Container } from "../components/Container";
 import { Loader } from "../components/Loader";
 import { useUser } from "../states/userState";
@@ -67,8 +60,10 @@ export const Login = () => {
               onChange={(ev) => setPassword(ev.currentTarget.value)}
             />
           </FormGroup>
-          <FormGroup className="pb-2 mr-sm-2 mb-sm-0">
-            <Label htmlFor="rememberMe">Remember me</Label>
+          <FormGroup className="pb-2 mr-sm-2 mb-sm-0 d-flex justify-content-between">
+            <Label htmlFor="rememberMe" className="mr-3">
+              Remember me
+            </Label>
             <Input
               type="checkbox"
               id="rememberMe"

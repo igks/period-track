@@ -56,6 +56,20 @@ describe('AuthService password hashing (P3-2)', () => {
       .rejects.toThrow();
   });
 
+  it('login issues an access token tagged as typ access', async () => {
+    const jwtService = { sign: vi.fn(() => 'signed-token'), verify: vi.fn() };
+    const svc = new AuthService(repo as any, jwtService as any);
+    repo.findOne.mockResolvedValue({
+      id: 7,
+      email: 'a@b.c',
+      password_hash: await bcrypt.hash('correct', 4),
+    });
+    await svc.login({ email: 'a@b.c', password: 'correct' } as LoginDto);
+    const accessCall = jwtService.sign.mock.calls.find((c) => (c[0] as any)?.typ === 'access');
+    expect(accessCall).toBeTruthy();
+    expect(accessCall?.[0]).toMatchObject({ sub: 7, typ: 'access' });
+  });
+
   describe('AuthService.refresh (P3-3)', () => {
     let jwtService: any;
     let service: AuthService;

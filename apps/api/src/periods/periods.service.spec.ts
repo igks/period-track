@@ -31,7 +31,6 @@ describe('P4-2 GET /periods', () => {
     expect(repo.find).toHaveBeenCalledWith({
       where: { user: { id: 1 } },
       order: { created_at: 'DESC' },
-      relations: { user: true },
     });
   });
 
@@ -40,7 +39,6 @@ describe('P4-2 GET /periods', () => {
     expect(repo.find).toHaveBeenCalledWith({
       where: { user: { id: 1 }, log_date: Between(new Date('2026-01-01'), new Date('2026-01-31')) },
       order: { created_at: 'DESC' },
-      relations: { user: true },
     });
   });
 });

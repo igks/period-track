@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
 export function summarize(dates) {
-  if (dates.length === 1) return null;
+  if (!Array.isArray(dates) || dates.length < 2) return null;
 
   // Create table
   // Add date before and after

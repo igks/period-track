@@ -15,7 +15,7 @@ export class PeriodsService {
     if (from && to) {
       where.log_date = Between(new Date(from), new Date(to));
     }
-    return this.periodLogs.find({ where, order: { created_at: 'DESC' }, relations: { user: true } });
+    return this.periodLogs.find({ where, order: { created_at: 'DESC' } });
   }
 
   async create(userId: number, dto: PeriodLogCreateDto) {
