@@ -61,7 +61,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
 | 4 | Period logs CRUD API | DONE | 3 | gate green |
-| 5 | Frontend swap to API client | NOT STARTED | 4 | gate green |
+| 5 | Frontend swap to API client | IN PROGRESS | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
 
@@ -209,7 +209,7 @@ One PR per phase.
 
 ## 8. Phase 5 — Frontend swap to API client
 
-- [ ] **P5-1 — Create API client** (skill: react-api-client)
+- [x] **P5-1 — Create API client** (skill: react-api-client)
   - Create `period-track/src/services/api.js` with fetch, auth header, base URL `http://localhost:5000/api` (dev).
   - Verify: Client instantiates without errors.
 
@@ -343,6 +343,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 4 | P4-5 — API client stub in SPA | Created src/services/api.js fetch client, base URL from env; placeholder only wired in Phase 5; lint passes | stub exists ✓ | - |
 | 2026-12-19 | 4 | Phase 4 (Period logs CRUD API) | CLOSED — all tasks ticked [x] (P4-1..P4-5), gate green (lint ✓ typecheck ✓ test 20/20 ✓ build ✓); awaiting review | - |
 | 2026-12-19 | 4 | Phase 4 approved by owner | PR #5 merged into main; plan-only commit `plan: phase 4 approved` pushed | - |
+| 2026-12-20 | 5 | P5-1 — Create API client | Rewrote src/services/api.js (fetch client, auth header Bearer token, base URL http://localhost:5000/api); client instantiates without errors | api loads OK; baseURL http://localhost:5000/api | - |
 
 
 (End of file)
