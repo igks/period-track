@@ -10,5 +10,6 @@ export default defineConfig({
     hookTimeout: 120000,
     testTimeout: 30000,
     fileParallelism: false,
+    setupFiles: ['./test/e2e-env.setup.ts'],
   },
 });

@@ -5,9 +5,9 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 
 export default [
+  { ignores: ["**/dist/**"] },
   {
     files: ["**/*.{js,jsx}"],
-    ignores: ["dist"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
