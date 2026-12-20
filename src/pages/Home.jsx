@@ -12,7 +12,7 @@ import { summarize } from "./../utils/summarize";
 import { api } from "../services/api";
 
 export const Home = () => {
-  const { sortedData, setSortedData, setTable } = useLog((state) => state);
+  const { sortedData, setSortedData, setTable, fetchPeriods, addPeriod } = useLog((state) => state);
   const { user, resetUser } = useUser((state) => ({ user: state.user, resetUser: state.resetUser }));
 
   const [data, setData] = useState(null);
@@ -21,7 +21,7 @@ export const Home = () => {
 
   const loadRecord = async () => {
     setLoading(true);
-    const res = await sortedData.length > 0 ? Promise.resolve(sortedData) : api.getPeriods();
+    const res = await fetchPeriods();
     const sortedRecord = res.sort((a, b) => b.index - a.index);
     setSortedData(sortedRecord);
   };
@@ -36,7 +36,7 @@ export const Home = () => {
   const updateDateHandler = async (date) => {
     if (!date) return;
     if (!confirm("Apakah yakin ingin menambah data?")) return;
-    await api.addPeriod({ index: sortedData.length + 1, date });
+    await addPeriod(date);
     loadRecord();
   };
 
