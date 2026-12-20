@@ -186,7 +186,7 @@ One PR per phase.
   - Create `src/periods/periods.module.ts`, `periods.controller.ts`, `periods.service.ts`, `periods.entity.ts`.
   - Verify: Module registered in `AppModule`.
 
-- [ ] **P4-2 — GET /periods** (skill: nestjs-crud)
+- [x] **P4-2 — GET /periods** (skill: nestjs-crud)
   - List period logs for authenticated user, optional date range filter.
   - Verify: Returns only the authenticated user's logs.
 
@@ -337,6 +337,7 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 3 | P3-1 — Create auth module | Created src/auth module (module, controller, service, DTOs), AppModule wired with TypeOrmModule.forRootAsync + AuthModule import; metadata verified | unit tests: auth.controller.spec.ts (5 tests pass); gate lint ✓ typecheck ✓ test ✓ | - |
 | 2026-12-19 | 3 | Phase 3 approved by owner | PR #4 merged into main; plan-only commit `plan: phase 3 approved` pushed | - |
 | 2026-12-19 | 4 | P4-1 — Create periods module | Created src/periods (module, controller, service, entity re-export), registered PeriodsModule in AppModule; P4-1 unit test passes | Module registered in AppModule ✓ | - |
+| 2026-12-19 | 4 | P4-2 — GET /periods | Added service.findAll filtering by user_id and optional date range; controller GET /periods guarded by JwtAuthGuard; tests pass | user_id filter + date range ✓ | - |
 
 
 (End of file)
