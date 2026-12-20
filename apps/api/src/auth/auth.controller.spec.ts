@@ -19,7 +19,6 @@ describe('P3-1 auth endpoints', () => {
         {
           provide: AuthService,
           useValue: {
-            register: vi.fn().mockResolvedValue({ id: 1, email: 'a@b.c' }),
             login: vi.fn().mockResolvedValue({ access_token: 'at', refresh_token: 'rt' }),
             logout: vi.fn().mockResolvedValue(undefined),
             refresh: vi.fn().mockResolvedValue({ access_token: 'at', refresh_token: 'rt' }),
@@ -40,10 +39,6 @@ describe('P3-1 auth endpoints', () => {
     expect(imports).toContain(AuthModule);
   });
 
-  it('POST /auth/register is reachable', () => {
-    return request(app.getHttpServer()).post('/auth/register').send({ email: 'a@b.c', password: 'x' }).expect(201);
-  });
-
   it('POST /auth/login is reachable', () => {
     return request(app.getHttpServer()).post('/auth/login').send({ email: 'a@b.c', password: 'x' }).expect(200);
   });
@@ -55,5 +50,4 @@ describe('P3-1 auth endpoints', () => {
   it('POST /auth/refresh is reachable', () => {
     return request(app.getHttpServer()).post('/auth/refresh').set('Cookie', 'refresh_token=abc123').expect(200);
   });
-
 });

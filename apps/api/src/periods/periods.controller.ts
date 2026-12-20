@@ -1,5 +1,4 @@
-import { Controller, Get, Post, Body, Delete, UseGuards, Param, Query, Req } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { Controller, Get, Post, Body, Delete, Param, Query, Req } from '@nestjs/common';
 import { PeriodsService } from './periods.service.js';
 import { PeriodLogCreateDto } from './period-log.request.js';
 
@@ -12,7 +11,6 @@ export class PeriodsController {
   constructor(private readonly periodsService: PeriodsService) {}
 
   @Get()
-  @UseGuards(JwtAuthGuard)
   async list(
     @Req() req: RequestWithUser,
     @Query('from') from?: string,
@@ -22,7 +20,6 @@ export class PeriodsController {
   }
 
   @Post()
-  @UseGuards(JwtAuthGuard)
   async create(
     @Req() req: RequestWithUser,
     @Body() dto: PeriodLogCreateDto,
@@ -31,7 +28,6 @@ export class PeriodsController {
   }
 
   @Delete(':id')
-  @UseGuards(JwtAuthGuard)
   async remove(@Req() req: RequestWithUser, @Param('id') id: number) {
     return this.periodsService.remove(req.user.sub, id);
   }

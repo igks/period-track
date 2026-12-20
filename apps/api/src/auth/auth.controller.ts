@@ -1,7 +1,7 @@
 import { Body, Controller, Headers, HttpCode, Post, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './login.request.js';
-import { RegisterDto } from './register.request.js';
+import { Public } from '../public.decorator.js';
 import type { Response } from 'express';
 
 function readRefreshToken(cookieHeader?: string): string | undefined {
@@ -24,11 +24,7 @@ function readRefreshToken(cookieHeader?: string): string | undefined {
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('register')
-  async register(@Body() body: RegisterDto) {
-    return this.authService.register(body);
-  }
-
+  @Public()
   @Post('login')
   @HttpCode(200)
   async login(@Body() body: LoginDto, @Res({ passthrough: true }) res: Response) {
@@ -45,12 +41,14 @@ export class AuthController {
     return { access_token: result.access_token };
   }
 
+  @Public()
   @Post('logout')
   @HttpCode(204)
   async logout() {
     await this.authService.logout();
   }
 
+  @Public()
   @Post('refresh')
   @HttpCode(200)
   async refresh(@Headers('cookie') cookieHeader?: string) {
