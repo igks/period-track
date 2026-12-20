@@ -61,7 +61,7 @@ Migrate `period-track` from Firebase Auth + Firestore (SaaS) to a self-hosted My
 | 2 | Database schema & migrations | DONE | 1 | gate green |
 | 3 | Authentication (JWT) | DONE | 2 | gate green |
 | 4 | Period logs CRUD API | DONE | 3 | gate green |
-| 5 | Frontend swap to API client | IN PROGRESS | 4 | gate green |
+| 5 | Frontend swap to API client | IN REVIEW | 4 | gate green |
 | 6 | Quality: tests, lint, typecheck | NOT STARTED | 5 | gate green |
 | 7 | Deploy | SKIPPED | 6 | gate green |
 
@@ -218,11 +218,11 @@ One PR per phase.
   - Remove Firebase dependencies where no longer used.
   - Verify: `npm run lint` passes in `period-track/`.
 
-- [ ] **P5-3 — Update zustand stores** (skill: react-state)
+- [x] **P5-3 — Update zustand stores** (skill: react-state)
   - Update `useLog` and `useUser` to fetch from API instead of Firestore.
   - Verify: Stores load/sync via API.
 
-- [ ] **P5-4 — Update Login page** (skill: react-ui)
+- [x] **P5-4 — Update Login page** (skill: react-ui)
   - Update `period-track/src/pages/Login.jsx` to call `/auth/login` with `rememberMe` checkbox.
   - Verify: Login form submits to local API; `rememberMe` sent in payload.
 
@@ -345,6 +345,9 @@ Owner will handle deployment; tasks below are for reference only and will not be
 | 2026-12-19 | 4 | Phase 4 approved by owner | PR #5 merged into main; plan-only commit `plan: phase 4 approved` pushed | - |
 | 2026-12-20 | 5 | P5-1 — Create API client | Rewrote src/services/api.js (fetch client, auth header Bearer token, base URL http://localhost:5000/api); client instantiates without errors | api loads OK; baseURL http://localhost:5000/api | - |
 | 2026-12-20 | 5 | P5-2 — Replace Firebase services | Replaced fb.js/database.js with api.js fetch client; added auth/periods methods; deleted useFirebaseAuth.jsx; removed firebase dep from package.json; lint passes | api loads OK; lint ✓ | - |
+| 2026-12-20 | 5 | P5-3 — Update zustand stores | useLog now fetches periods via api.getPeriods and adds via api.addPeriod store actions; Home.jsx uses store fetchPeriods/addPeriod instead of direct api calls | stores load/sync via API ✓ | - |
+| 2026-12-20 | 5 | P5-4 — Update Login page | Login.jsx now calls api.login with rememberMe checkbox; rememberMe sent in payload; login sets user state | Login form submits to local API; rememberMe in payload ✓ | - |
+| 2026-12-20 | 5 | Phase 5 closed | P5-1..P5-4 complete; frontend swap to API client done; lint ✓ in period-track/ | Phase ready for owner review | - |
 
 
 (End of file)
