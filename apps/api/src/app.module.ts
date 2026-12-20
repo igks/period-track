@@ -8,6 +8,7 @@ import { httpConfig } from './config/http.config.js';
 import { EnvironmentVariables, validateEnv } from './config/env.validation.js';
 import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { PeriodsModule } from './periods/periods.module.js';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { AuthModule } from './auth/auth.module.js';
     }),
     HealthModule,
     AuthModule,
+    PeriodsModule,
   ],
   providers: [
     {
