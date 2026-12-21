@@ -1,0 +1,41 @@
+.bg-soft-page {
+  background-color: #faf7f6;
+}
+
+.card-hero-rose {
+  background-color: #fff5f6;
+  border: 1px solid #f5d0d6;
+  border-radius: 1rem;
+}
+
+.card-clean {
+  border: 1px solid #ececec;
+  border-radius: 1rem;
+}
+
+.mini-stat-box {
+  background-color: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 0.75rem;
+}
+
+.ovulation-highlight {
+  background-color: #fff0f2;
+  border: 1px solid #f5c2c7;
+  border-radius: 0.75rem;
+}
+
+.text-rose {
+  color: #be123c;
+}
+
+.badge-rose {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+.badge-emerald-soft {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}

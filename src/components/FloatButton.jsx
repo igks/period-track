@@ -3,7 +3,7 @@ export const FloatButton = ({ onClick }) => {
     <div
       style={{
         position: "absolute",
-        bottom: 40,
+        top: 20,
         right: 20,
         width: 50,
         height: 50,

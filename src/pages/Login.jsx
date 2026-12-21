@@ -37,9 +37,9 @@ export const Login = () => {
   }
 
   return (
-    <Container>
+    <Container fluid>
       <Card>
-        <Form>
+        <Form className="p-0">
           <FormGroup className="pb-2 mr-sm-2 mb-sm-0">
             <Label for="exampleEmail" className="mr-sm-2">
               Email
